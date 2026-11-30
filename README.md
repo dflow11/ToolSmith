@@ -97,7 +97,7 @@ Click **"Generate Purchase List"** to move your recommended products into an edi
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-username/GraingerGang.git
+git clone https://github.com/dflow11/ToolSmith.git
 cd GraingerGang/graingergang
 ```
 
