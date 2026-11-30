@@ -5,7 +5,24 @@
 Tool Smith is an AI-powered procurement tool that helps construction and industrial professionals build optimized project plans using real products from [Grainger.com](https://www.grainger.com). Describe your project, set a budget, and let AI recommend the best tools and materials, all with live pricing, images, and direct links to purchase.
 
 ---
+> 🏆 **Winner, SparkHacks 2026**
 
+**Contents:** [How it runs](#how-it-runs) · [Architecture](#architecture) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Team](#team)
+
+<img width="1440" height="1030" alt="04-products-with-cart" src="https://github.com/user-attachments/assets/959965a6-b4a3-44e3-a169-c545771b1953" />
+*Product Browser for a "Shipping Station" project with a $5,000 budget: filter real Grainger products by category and price, add them to the cart, then go to the build page.*
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[User describes project + budget] --> B[Extract product keywords]
+    B --> C[(Supabase: Grainger product catalog)]
+    C -->|candidates within budget| D[Gemini 2.5 Flash ranks and explains]
+    D -->|6 best-fit products| E[Build page: product cards + budget tracker]
+    E --> F[Editable purchase list + saved projects]
+```
+*Two stages: a database search narrows the catalog to products that fit the budget, then Gemini picks the six best fits and explains each pick.*
 ## How it runs:
 
 ### 1. Create a Project
